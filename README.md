@@ -2,15 +2,39 @@
 
 > **بالعربية:** اقرأ تعبير cron بالكلمات، حقلاً بحقل، وشاهد أوقات التشغيل الخمسة القادمة بتوقيت جهازك، وكل شيء يعمل داخل المتصفح.
 
-![The page explaining a cron expression](preview.png)
+Paste a cron expression, read what it does field by field, and see the next five times it will run on your own clock. One page, no dependencies, no network calls.
 
 **Live demo:** https://shakra000.github.io/shakra-web-cron/
 
 ## Why
 
-A cron line is five fields of punctuation. You copy one from a blog post, paste it into `crontab -e`, and hope it means what you think it means. `0 9 * * 1-5` looks reasonable until you find out the job also ran at the weekend, or that the server is on UTC and your "9 AM" is somebody else's midnight.
+A cron line is five fields of punctuation. You copy one from a blog post, paste it into `crontab -e`, and hope it means what you think it means. `0 9 * * 1-5` looks reasonable until the job also runs at the weekend, or the server is on UTC and your "9 AM" is somebody else's midnight.
 
-This page reads the expression back to you: what each field means, one sentence for the whole schedule, and the next five times it will actually run on your own clock. No install, no account, no network calls.
+This page reads the expression back to you: what each field means, one sentence for the whole schedule, and the next five times it will actually run.
+
+## What you get
+
+For `*/15 9-17 * * 1-5`:
+
+```
+Every 15 minutes during hours 09 through 17, on Monday through Friday.
+
+FIELD         VALUE   MEANS
+minute        */15    0, 15, 30 and 45 (every 15 minutes)
+hour          9-17    09 through 17
+day of month  *       Every day of the month (1 through 31)
+month         *       Every month (January through December)
+day of week   1-5     Monday through Friday
+
+NEXT RUNS
+1  Mon 14 Dec 2026  09:00  in 1 day 22h
+2  Mon 14 Dec 2026  09:15  in 1 day 22h
+3  Mon 14 Dec 2026  09:30  in 1 day 22h
+4  Mon 14 Dec 2026  09:45  in 1 day 22h
+5  Mon 14 Dec 2026  10:00  in 1 day 23h
+```
+
+There are preset buttons for the schedules people actually use: every 5 minutes, every hour at :00, weekdays at 08:30, business hours every 15 minutes, first of the month at midnight.
 
 ## Use it
 
@@ -27,27 +51,11 @@ python3 -m http.server 8000
 
 Opening `index.html` straight from the file manager works too.
 
-## What it tells you
-
-For `*/15 9-17 * * 1-5`:
-
-| Field | Value | Means |
-| --- | --- | --- |
-| minute | `*/15` | 0, 15, 30 and 45 (every 15 minutes) |
-| hour | `9-17` | 09 through 17 |
-| day of month | `*` | Every day of the month (1 through 31) |
-| month | `*` | Every month (January through December) |
-| day of week | `1-5` | Monday through Friday |
-
-> Every 15 minutes during hours 09 through 17, on Monday through Friday.
-
-Then the next five runs, in your timezone, with how far away each one is.
-
 ## What it understands
 
 - `*` any value, `*/5` every 5th value, `9-17` a range, `1-5/2` a range with a step, `0,15,30` a list
 - `5/15` a start value with a step (5, 20, 35, 50)
-- Month and weekday names: `jan`–`dec`, `sun`–`sat`
+- Month and weekday names: `jan` to `dec`, `sun` to `sat`
 - `0` and `7` both mean Sunday
 - Macros: `@hourly`, `@daily`, `@midnight`, `@weekly`, `@monthly`, `@yearly` (and `@annually`)
 - The standard cron rule that trips people up: when both day of month and day of week are set, a day matches if **either** one matches. The page says so when it applies.
