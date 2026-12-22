@@ -1,4 +1,8 @@
-# cron, in plain words
+# cron — read a cron expression in plain English
+
+Turn a cron expression into plain words and see the next five run times in your own timezone.
+
+Live page: **https://shakra000.github.io/shakra-web-cron/**
 
 > **بالعربية:** اقرأ تعبير cron بالكلمات، حقلاً بحقل، وشاهد أوقات التشغيل الخمسة القادمة بتوقيت جهازك، وكل شيء يعمل داخل المتصفح.
 
